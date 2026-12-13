@@ -1,0 +1,8 @@
+services:
+  build123d-mcp:
+    build: .
+    container_name: build123d-mcp
+    working_dir: /workspace
+    volumes:
+      - ${BIND_VOLUMES}/${PROJECT_NAME}/projects:/workspace
+    restart: unless-stopped
