@@ -18,6 +18,7 @@ services:
     command: serve --hostname 0.0.0.0 --port 4096
     environment:
       - OPENCODE_PASSWORD=${OPENCODE_PWD}
+      - OPENCODE_SERVER_PASSWORD=${OPENCODE_PWD}
     volumes:
       # Монтируйте каталог конфигурации, сохраните ваш opencode.json
       - ./opencode-config:/root/.config/opencode
