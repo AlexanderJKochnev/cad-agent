@@ -1,0 +1,20 @@
+FROM ghcr.io/anomalyco/opencode:latest
+
+# Установка плагина в глобальный кэш (официально рекомендуется)
+RUN opencode plugin opencode-copy-message --global
+
+# Создание каталога глобальной конфигурации и запись tui.json
+RUN mkdir -p /root/.config/opencode
+RUN cat > /root/.config/opencode/tui.json <<'EOF'
+{
+  "plugin": [
+    ["opencode-copy-message", {
+      "editor": "nvim",
+      "keybinds": {
+        "copy-message": "<leader>o",
+        "copy-message.popup": "<leader>p"
+      }
+    }]
+  ]
+}
+EOF

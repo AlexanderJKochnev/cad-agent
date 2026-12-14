@@ -17,7 +17,10 @@ services:
       - vllm_network
       - nginx_gateway_shared_network
   opencode:
-    image: ghcr.io/anomalyco/opencode:latest
+    # image: ghcr.io/anomalyco/opencode:latest
+    build:
+      context: .
+      dockerfile: Dockerfile.open
     container_name: opencode
     restart: unless-stopped
     # Важно: обязательно используйте serve и привяжите к 0.0.0.0, иначе к контейнеру нельзя будет получить доступ
@@ -27,7 +30,8 @@ services:
       - OPENCODE_SERVER_PASSWORD=${OPENCODE_PWD}
     volumes:
       # Монтируйте каталог конфигурации, сохраните ваш opencode.json
-      - ./opencode-config:/root/.config/opencode
+      # - ./opencode-config:/root/.config/opencode
+      - ./opencode-config/opencode.json:/root/.config/opencode/opencode.json
       # Монтируйте каталог данных, сохраните историю сессий и аутентификационную информацию
       - ${BIND_VOLUMES}/${PROJECT_NAME}/opencode-data:/root/.local/share/opencode
       # Смонтируйте каталог проекта, чтобы OpenCode мог читать и записывать код
