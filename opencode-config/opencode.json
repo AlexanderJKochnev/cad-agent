@@ -5,28 +5,28 @@
       "npm": "@ai-sdk/openai-compatible",
       "name": "Local vLLM",
       "options": {
-        "baseURL": "http://vllm-node:8000/v1/",
+        "baseURL": "http://vllm-node:8000/v1",
         "apiKey": "EMPTY"
       },
       "models": {
-        "Mistral-Nemo-Instruct-2407-quantized": {
+        "/model": {
           "name": "Mistral Nemo 12B (vLLM)",
           "limit": {
-            "context": 16384,
-            "output": 4096
+            "context": 4096,
+            "output": 2048
           }
         }
       }
     }
   },
-  "model": "local-vllm/Mistral-Nemo-Instruct-2407-quantized",
+  "model": "local-vllm//model",
   "mcp": {
-  "servers": {
-    "build123d": {
-      "type": "remote",
-      "url": "http://build123d-mcp:3014/mcp",
-      "oauth": false
+    "servers": {
+      "build123d": {
+        "type": "remote",
+        "url": "http://build123d-mcp:3014/mcp",
+        "oauth": false
+      }
     }
-  }
   }
 }
