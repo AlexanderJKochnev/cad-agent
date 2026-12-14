@@ -1,20 +1,18 @@
 services:
-  services:
-    build123d-mcp:
-      build: .
-      container_name: build123d-mcp
-      # Ключевой момент: запуск с HTTP-транспортом, прослушивание всех интерфейсов
-      command: [ "--transport", "http", "--hostname", "0.0.0.0", "--port", "3014" ]
-      working_dir: /workspace
-      volumes:
-        - ${BIND_VOLUMES}/${PROJECT_NAME}/projects:/workspace
-        # Если нужен экспорт CAD-файлов, можно также смонтировать каталог exports
-        - ${BIND_VOLUMES}/${PROJECT_NAME}/cad-exports:/exports
-      restart: unless-stopped
-      networks:
-        - vllm_network
-        - nginx_gateway_shared_network
-
+  build123d-mcp:
+    build: .
+    container_name: build123d-mcp
+    # Ключевой момент: запуск с HTTP-транспортом, прослушивание всех интерфейсов
+    command: [ "--transport", "http", "--hostname", "0.0.0.0", "--port", "3014" ]
+    working_dir: /workspace
+    volumes:
+      - ${BIND_VOLUMES}/${PROJECT_NAME}/projects:/workspace
+      # Если нужен экспорт CAD-файлов, можно также смонтировать каталог exports
+      - ${BIND_VOLUMES}/${PROJECT_NAME}/cad-exports:/exports
+    restart: unless-stopped
+    networks:
+      - vllm_network
+      - nginx_gateway_shared_network
   opencode:
     image: ghcr.io/anomalyco/opencode:latest
     container_name: opencode
