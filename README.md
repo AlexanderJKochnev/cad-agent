@@ -1,8 +1,9 @@
 # cad-agent
-build123d-mcp
+    build123d-mcp
+## см. docker-compose.yaml
 
-# Настройка OpenCode (opencode.json)
+## ПРОВЕРКА ВИДИМОСТИ vllm
+    docker exec -it opencode opencode models
 
-## Установите OpenCode на хост-машину Debian 
-    curl -fsSL https://opencode.ai/install | bash
-## файл opencode.json
+## ТЕСТОВЫ ЗАПРОС
+    docker exec -it opencode sh -c 'curl -s http://vllm:8000/v1/models'
