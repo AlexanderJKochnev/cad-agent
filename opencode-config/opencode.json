@@ -21,18 +21,12 @@
   },
   "model": "local-vllm/Mistral-Nemo-Instruct-2407-quantized",
   "mcp": {
-    "servers": {
-      "build123d": {
-        "type": "local",
-        "enabled": true,
-        "command": [
-          "docker",
-          "exec",
-          "-i",
-          "build123d-mcp",
-          "build123d-mcp"
-        ]
-      }
+  "servers": {
+    "build123d": {
+      "type": "remote",
+      "url": "http://build123d-mcp:3014/mcp",
+      "oauth": false
     }
+  }
   }
 }
