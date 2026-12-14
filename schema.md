@@ -1,0 +1,11 @@
+```text
+cad-agent/
+├─docker-compose.yaml
+├─LICENSE
+├─Dockerfile
+├─README.md
+├─.gitignore
+├─.env
+├─opencode.json
+└─AGENTS.md
+```

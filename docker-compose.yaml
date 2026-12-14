@@ -6,3 +6,37 @@ services:
     volumes:
       - ${BIND_VOLUMES}/${PROJECT_NAME}/projects:/workspace
     restart: unless-stopped
+    networks:
+      - vllm_network
+      - nginx_gateway_shared_network
+
+  opencode:
+    image: ghcr.io/anomalyco/opencode:latest
+    container_name: opencode
+    restart: unless-stopped
+    # Важно: обязательно используйте serve и привяжите к 0.0.0.0, иначе к контейнеру нельзя будет получить доступ
+    command: serve --hostname 0.0.0.0 --port 4096
+    environment:
+      - OPENCODE_PASSWORD=${OPENCODE_PWD}
+    volumes:
+      # Монтируйте каталог конфигурации, сохраните ваш opencode.json
+      - ./opencode-config:/root/.config/opencode
+      # Монтируйте каталог данных, сохраните историю сессий и аутентификационную информацию
+      - ${BIND_VOLUMES}/${PROJECT_NAME}/opencode-data:/root/.local/share/opencode
+      # Смонтируйте каталог проекта, чтобы OpenCode мог читать и записывать код
+      - ${BIND_VOLUMES}/${PROJECT_NAME}/projects:/workspace
+    working_dir: /workspace
+    networks:
+      - vllm_network  # Ключевой момент: присоединитесь к той же сети, что и vLLM
+    # Если вам нужен доступ к OpenCode с хост-машины, раскомментируйте следующие строки
+    # ports:
+    #   - "4096:4096"
+
+networks:
+  vllm_network:
+    name: vllm_network
+    driver: bridge
+    external: true
+  nginx_gateway_shared_network:
+    driver: bridge
+    external: true
