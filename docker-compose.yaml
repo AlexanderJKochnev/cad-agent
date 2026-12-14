@@ -3,7 +3,10 @@ services:
     build: .
     container_name: build123d-mcp
     # Ключевой момент: запуск с HTTP-транспортом, прослушивание всех интерфейсов
-    command: [ "--transport", "http", "--hostname", "0.0.0.0", "--port", "3014" ]
+    command: >
+      uv tool run --python 3.12 "build123d-mcp[http]@latest"
+      --transport http --host 0.0.0.0 --port 3014
+      --allow-all
     working_dir: /workspace
     volumes:
       - ${BIND_VOLUMES}/${PROJECT_NAME}/projects:/workspace
