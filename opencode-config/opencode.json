@@ -29,5 +29,8 @@
         "oauth": false
       }
     }
-  }
+  },
+  "compaction": {
+  "auto": false
+}
 }
